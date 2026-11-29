@@ -81,12 +81,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/fees', [Admin\FeeController::class, 'index'])->name('fees.index');
     Route::get('/fees/create', [Admin\FeeController::class, 'create'])->name('fees.create');
     Route::post('/fees', [Admin\FeeController::class, 'store'])->name('fees.store');
-    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
-    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
-    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
+    // Static fee routes must be declared before the /fees/{fee} wildcard, or it swallows them.
     Route::get('/fees/categories', [Admin\FeeController::class, 'categories'])->name('fees.categories');
     Route::post('/fees/categories', [Admin\FeeController::class, 'storeCategory'])->name('fees.categories.store');
     Route::get('/fees/transactions', [Admin\FeeController::class, 'transactions'])->name('fees.transactions');
+    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
+    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
+    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
 
     // Notifications
     Route::get('/notifications', [Admin\NotificationController::class, 'index'])->name('notifications.index');

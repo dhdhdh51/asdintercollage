@@ -39,8 +39,8 @@
         <link rel="icon" type="image/x-icon" href="{{ $siteSettings['favicon'] }}">
     @endif
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -52,6 +52,8 @@
             --ink:#15233b; --muted:#5a6b86; --line:#e7edf5; --soft:#f5f8fc;
         }
         *{scroll-behavior:smooth}
+        html,body{overflow-x:hidden;max-width:100%}
+        img{max-width:100%;height:auto}
         body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);}
         h1,h2,h3,h4,.display-serif{font-family:'Playfair Display',Georgia,serif;}
         .text-brand{color:var(--brand)!important}
@@ -202,7 +204,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $siteSettings['google_analytics'] }}"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ $siteSettings['google_analytics'] }}');</script>
     @endif
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('assets/vendor/bootstrap.bundle.min.js') }}"></script>
     <script>
         const nav=document.getElementById('mainNav');
         window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));

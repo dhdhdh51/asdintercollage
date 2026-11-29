@@ -12,7 +12,7 @@
     .hero{position:relative;background:linear-gradient(135deg,var(--brand-ink) 0%,var(--brand) 45%,var(--brand-2) 100%);color:#fff;overflow:hidden}
     .hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.045'%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E");}
     .hero::after{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(240,168,28,.25),transparent 70%);border-radius:50%}
-    .hero-inner{position:relative;padding:5.5rem 0}
+    .hero-inner{position:relative;padding-top:5.5rem;padding-bottom:5.5rem}
     .hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.08;font-weight:800}
     .hero .lead{color:#d7e4f6}
     .badge-soft{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.8rem;font-weight:600}
@@ -27,6 +27,13 @@
     .cta-band{background:linear-gradient(120deg,var(--brand) 0%,var(--brand-2) 100%);border-radius:24px;color:#fff;position:relative;overflow:hidden}
     .cta-band::after{content:'';position:absolute;left:-80px;bottom:-80px;width:260px;height:260px;background:radial-gradient(circle,rgba(240,168,28,.3),transparent 70%);border-radius:50%}
     .stats-band{background:var(--brand-ink);color:#fff}
+    @media(max-width:991.98px){
+        .hero-inner{padding-top:3.25rem;padding-bottom:3.25rem}
+        .hero h1{font-size:2rem}
+        .hl-card{margin-top:1.25rem}
+        .float-badge{position:static!important;right:auto!important;bottom:auto!important;margin-top:1rem;max-width:100%!important}
+        .section{padding:3rem 0}
+    }
 </style>
 @endpush
 
@@ -34,7 +41,7 @@
 <!-- HERO -->
 <section class="hero">
     <div class="container hero-inner">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
                 <span class="badge-soft mb-3 d-inline-block"><i class="bi bi-stars me-1 text-warning"></i>Admissions open for {{ $year }}</span>
                 <h1 class="mb-3">Welcome to {{ $sName }}</h1>
@@ -83,13 +90,13 @@
 <!-- ABOUT -->
 <section class="section" id="about">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6">
                 <div class="position-relative">
                     <div style="border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--brand-2));aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);box-shadow:0 24px 50px rgba(13,39,72,.2)">
                         <i class="bi bi-mortarboard" style="font-size:7rem;opacity:.85"></i>
                     </div>
-                    <div class="card-elev p-3 position-absolute" style="right:-10px;bottom:-22px;max-width:220px">
+                    <div class="card-elev p-3 position-absolute float-badge" style="right:-10px;bottom:-22px;max-width:220px">
                         <div class="d-flex align-items-center gap-2">
                             <div class="ic" style="background:var(--accent);color:#1c1407;width:44px;height:44px;font-size:1.2rem"><i class="bi bi-award-fill"></i></div>
                             <div><div class="fw-bold" style="font-size:.95rem">Trusted by families</div><div class="text-muted small">for over 25 years</div></div>

@@ -242,8 +242,12 @@
 @push('scripts')
 <script>
 const ctx = document.getElementById('revenueChart');
-const labels = @json($monthly_revenue->map(fn($r) => date('M Y', mktime(0, 0, 0, $r->month, 1, $r->year))));
-const data   = @json($monthly_revenue->pluck('total'));
+@php
+    $revenueLabels = $monthly_revenue->map(fn($r) => date('M Y', mktime(0, 0, 0, $r->month, 1, $r->year)))->values();
+    $revenueData = $monthly_revenue->pluck('total')->values();
+@endphp
+const labels = {!! json_encode($revenueLabels) !!};
+const data   = {!! json_encode($revenueData) !!};
 
 new Chart(ctx, {
     type: 'bar',

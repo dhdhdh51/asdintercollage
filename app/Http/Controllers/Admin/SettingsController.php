@@ -56,6 +56,20 @@ class SettingsController extends Controller
             Setting::set('favicon', Storage::url($path));
         }
 
+        // Handle homepage campus / hero image upload
+        if ($request->hasFile('hero_image')) {
+            $request->validate(['hero_image' => 'image|mimes:jpg,jpeg,png,webp|max:4096']);
+            $path = $request->file('hero_image')->store('public/uploads/site');
+            Setting::set('hero_image', Storage::url($path));
+        }
+
+        // Handle homepage about-section image upload
+        if ($request->hasFile('about_image')) {
+            $request->validate(['about_image' => 'image|mimes:jpg,jpeg,png,webp|max:4096']);
+            $path = $request->file('about_image')->store('public/uploads/site');
+            Setting::set('about_image', Storage::url($path));
+        }
+
         return redirect()->back()->with('success', 'General settings updated successfully.');
     }
 

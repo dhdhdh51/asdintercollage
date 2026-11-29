@@ -67,8 +67,20 @@
         .topbar a:hover{color:#fff}
 
         /* Navbar */
-        .navbar{background:#fff;box-shadow:0 1px 0 var(--line);}
+        .navbar{background:#fff;box-shadow:0 1px 0 var(--line);transition:background .3s,box-shadow .3s,padding .3s}
         .navbar.scrolled{box-shadow:0 6px 24px rgba(13,39,72,.10)}
+        /* Homepage: transparent over the hero, sticky solid on mobile */
+        .navbar.nav-overlay{position:sticky;top:0;z-index:1030}
+        @media(min-width:992px){
+            .navbar.nav-overlay{position:absolute;top:0;left:0;right:0;background:transparent;box-shadow:none}
+            .navbar.nav-overlay .nav-link{color:rgba(255,255,255,.92)}
+            .navbar.nav-overlay .nav-link:hover,.navbar.nav-overlay .nav-link.active{color:#fff}
+            .navbar.nav-overlay .brand-name{color:#fff}
+            .navbar.nav-overlay.scrolled{position:fixed;background:#fff;box-shadow:0 6px 24px rgba(13,39,72,.10)}
+            .navbar.nav-overlay.scrolled .nav-link{color:#33425c}
+            .navbar.nav-overlay.scrolled .nav-link:hover,.navbar.nav-overlay.scrolled .nav-link.active{color:var(--brand)}
+            .navbar.nav-overlay.scrolled .brand-name{color:var(--brand)}
+        }
         .brand-name{font-family:'Playfair Display',serif;font-weight:800;color:var(--brand);font-size:1.25rem;line-height:1.05}
         .brand-sub{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
         .navbar .nav-link{color:#33425c;font-weight:600;font-size:.94rem;padding:.4rem .9rem;border-radius:8px}
@@ -112,7 +124,7 @@
     @endif
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top py-2" id="mainNav">
+    <nav class="navbar navbar-expand-lg py-2 {{ request()->routeIs('home') ? 'nav-overlay' : 'sticky-top' }}" id="mainNav">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
                 @if(!empty($siteSettings['logo']))

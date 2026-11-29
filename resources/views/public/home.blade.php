@@ -10,6 +10,7 @@
 @push('styles')
 <style>
     .hero{position:relative;background:linear-gradient(135deg,var(--brand-ink) 0%,var(--brand) 45%,var(--brand-2) 100%);color:#fff;overflow:hidden}
+    .hero.has-image{background-image:linear-gradient(120deg,rgba(13,39,72,.92),rgba(21,57,107,.72)),var(--hero-img);background-size:cover;background-position:center}
     .hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.045'%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E");}
     .hero::after{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(240,168,28,.25),transparent 70%);border-radius:50%}
     .hero-inner{position:relative;padding-top:5.5rem;padding-bottom:5.5rem}
@@ -39,7 +40,7 @@
 
 @section('content')
 <!-- HERO -->
-<section class="hero">
+<section class="hero @if(!empty($siteSettings['hero_image'])) has-image @endif" @if(!empty($siteSettings['hero_image'])) style="--hero-img:url('{{ $siteSettings['hero_image'] }}')" @endif>
     <div class="container hero-inner">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
@@ -93,9 +94,13 @@
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6">
                 <div class="position-relative">
+                    @if(!empty($siteSettings['about_image']))
+                    <div style="border-radius:22px;aspect-ratio:4/3;background:url('{{ $siteSettings['about_image'] }}') center/cover;box-shadow:0 24px 50px rgba(13,39,72,.2)"></div>
+                    @else
                     <div style="border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--brand-2));aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);box-shadow:0 24px 50px rgba(13,39,72,.2)">
                         <i class="bi bi-mortarboard" style="font-size:7rem;opacity:.85"></i>
                     </div>
+                    @endif
                     <div class="card-elev p-3 position-absolute float-badge" style="right:-10px;bottom:-22px;max-width:220px">
                         <div class="d-flex align-items-center gap-2">
                             <div class="ic" style="background:var(--accent);color:#1c1407;width:44px;height:44px;font-size:1.2rem"><i class="bi bi-award-fill"></i></div>

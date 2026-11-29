@@ -6,14 +6,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- SEO Meta Tags -->
-    <title>@yield('title', $siteSettings['site_name'] ?? 'School ERP')</title>
+    <title>@yield('title', $siteSettings['site_name'] ?? 'School')</title>
     <meta name="description" content="@yield('meta_description', $siteSettings['meta_description'] ?? '')">
     <meta name="keywords" content="@yield('meta_keywords', $siteSettings['meta_keywords'] ?? '')">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="@yield('og_title', $siteSettings['og_title'] ?? $siteSettings['site_name'] ?? 'School ERP')">
+    <meta property="og:title" content="@yield('og_title', $siteSettings['og_title'] ?? $siteSettings['site_name'] ?? 'School')">
     <meta property="og:description" content="@yield('og_description', $siteSettings['og_description'] ?? $siteSettings['meta_description'] ?? '')">
     <meta property="og:image" content="@yield('og_image', $siteSettings['og_image'] ?? '')">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -24,7 +24,7 @@
     {
         "@@context": "https://schema.org",
         "@@type": "EducationalOrganization",
-        "name": "{{ $siteSettings['schema_name'] ?? $siteSettings['site_name'] ?? 'School ERP' }}",
+        "name": "{{ $siteSettings['schema_name'] ?? $siteSettings['site_name'] ?? 'School' }}",
         "description": "{{ $siteSettings['schema_description'] ?? $siteSettings['meta_description'] ?? '' }}",
         "url": "{{ $siteSettings['schema_url'] ?? url('/') }}",
         "telephone": "{{ $siteSettings['schema_phone'] ?? $siteSettings['contact_phone'] ?? '' }}",
@@ -35,82 +35,106 @@
     }
     </script>
 
-    <!-- Favicon -->
     @if(!empty($siteSettings['favicon']))
         <link rel="icon" type="image/x-icon" href="{{ $siteSettings['favicon'] }}">
     @endif
 
-    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        :root { --primary: #4f46e5; --primary-dark: #3730a3; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; }
+        :root{
+            --brand:#15396b; --brand-2:#1d4e96; --brand-ink:#0d2748;
+            --accent:#f0a81c; --accent-2:#d9920a;
+            --ink:#15233b; --muted:#5a6b86; --line:#e7edf5; --soft:#f5f8fc;
+        }
+        *{scroll-behavior:smooth}
+        body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);}
+        h1,h2,h3,h4,.display-serif{font-family:'Playfair Display',Georgia,serif;}
+        .text-brand{color:var(--brand)!important}
+        .bg-brand{background:var(--brand)!important}
+        .fw-900{font-weight:800}
+        a{text-decoration:none}
 
-        .navbar-brand-logo { height: 40px; }
-        .navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        .hero-section {
-            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-        .btn-primary { background: var(--primary); border-color: var(--primary); border-radius: 8px; }
-        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
-        .footer { background: #1e293b; color: #94a3b8; }
-        .feature-icon {
-            width: 60px; height: 60px;
-            background: rgba(79,70,229,0.1);
-            color: var(--primary);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .section-title { font-weight: 800; color: #1e293b; }
-        .card { border: none; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border-radius: 12px; }
+        /* Top bar */
+        .topbar{background:var(--brand-ink);color:#cfe0f5;font-size:.82rem}
+        .topbar a{color:#cfe0f5}
+        .topbar a:hover{color:#fff}
+
+        /* Navbar */
+        .navbar{background:#fff;box-shadow:0 1px 0 var(--line);}
+        .navbar.scrolled{box-shadow:0 6px 24px rgba(13,39,72,.10)}
+        .brand-name{font-family:'Playfair Display',serif;font-weight:800;color:var(--brand);font-size:1.25rem;line-height:1.05}
+        .brand-sub{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+        .navbar .nav-link{color:#33425c;font-weight:600;font-size:.94rem;padding:.4rem .9rem;border-radius:8px}
+        .navbar .nav-link:hover,.navbar .nav-link.active{color:var(--brand)}
+        .logo-badge{width:46px;height:46px;background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-weight:800;font-size:1.3rem;box-shadow:0 6px 16px rgba(21,57,107,.25)}
+        .btn-accent{background:var(--accent);border:none;color:#1c1407;font-weight:700;border-radius:10px}
+        .btn-accent:hover{background:var(--accent-2);color:#1c1407}
+        .btn-brand{background:var(--brand);border:none;color:#fff;font-weight:700;border-radius:10px}
+        .btn-brand:hover{background:var(--brand-ink);color:#fff}
+        .btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:600;border-radius:10px}
+        .btn-ghost:hover{background:#fff;color:var(--brand)}
+
+        /* Sections */
+        .eyebrow{color:var(--accent-2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-family:'Plus Jakarta Sans',sans-serif}
+        .section{padding:5rem 0}
+        .soft{background:var(--soft)}
+        .card-elev{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(13,39,72,.05);transition:.25s}
+        .card-elev:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,39,72,.12)}
+        footer.site-footer{background:var(--brand-ink);color:#9fb3cf}
+        footer.site-footer a{color:#9fb3cf}
+        footer.site-footer a:hover{color:#fff}
     </style>
     @stack('styles')
 </head>
 <body>
+    @php $sName = $siteSettings['site_name'] ?? 'Our School'; @endphp
+
+    <!-- Top contact bar -->
+    @if(!empty($siteSettings['contact_phone']) || !empty($siteSettings['contact_email']))
+    <div class="topbar py-2 d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-4">
+                @if(!empty($siteSettings['contact_phone']))<span><i class="bi bi-telephone me-2"></i>{{ $siteSettings['contact_phone'] }}</span>@endif
+                @if(!empty($siteSettings['contact_email']))<a href="mailto:{{ $siteSettings['contact_email'] }}"><i class="bi bi-envelope me-2"></i>{{ $siteSettings['contact_email'] }}</a>@endif
+            </div>
+            <div class="d-flex gap-3">
+                @if(!empty($siteSettings['contact_address']))<span><i class="bi bi-geo-alt me-2"></i>{{ $siteSettings['contact_address'] }}</span>@endif
+            </div>
+        </div>
+    </div>
+    @endif
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white py-2 sticky-top">
+    <nav class="navbar navbar-expand-lg sticky-top py-2" id="mainNav">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
                 @if(!empty($siteSettings['logo']))
-                    <img src="{{ $siteSettings['logo'] }}" alt="Logo" class="navbar-brand-logo">
+                    <img src="{{ $siteSettings['logo'] }}" alt="{{ $sName }}" style="height:48px">
                 @else
-                    <div style="width:40px;height:40px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.2rem;">S</div>
+                    <div class="logo-badge">{{ strtoupper(substr($sName,0,1)) }}</div>
                 @endif
-                <span style="font-weight:700;color:#1e293b;">{{ $siteSettings['site_name'] ?? 'School ERP' }}</span>
+                <span class="d-flex flex-column">
+                    <span class="brand-name">{{ $sName }}</span>
+                    @if(!empty($siteSettings['site_tagline']))<span class="brand-sub">{{ \Illuminate\Support\Str::limit($siteSettings['site_tagline'], 34) }}</span>@endif
+                </span>
             </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center gap-1">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admission.form') }}">Admission</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admission.status') }}">Track Status</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('blog') }}">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">Contact</a></li>
-                    <li class="nav-item ms-2">
-                        <a class="btn btn-primary btn-sm px-4" href="{{ route('login') }}">Login</a>
-                    </li>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#academics">Academics</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog*') ? 'active' : '' }}" href="{{ route('blog') }}">News</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('admission.status') ? 'active' : '' }}" href="{{ route('admission.status') }}">Track Status</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-accent px-4 py-2" href="{{ route('admission.form') }}"><i class="bi bi-mortarboard-fill me-2"></i>Admissions</a></li>
                 </ul>
             </div>
         </div>
@@ -119,86 +143,70 @@
     <!-- Flash Messages -->
     @if(session('success') || session('error'))
     <div class="container mt-3">
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible d-flex align-items-center">
-                <i class="bi bi-check-circle-fill me-2"></i>
-                {{ session('success') }}
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
-        @if(session('error'))
-            <div class="alert alert-danger alert-dismissible d-flex align-items-center">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                {{ session('error') }}
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
+        @if(session('success'))<div class="alert alert-success alert-dismissible d-flex align-items-center"><i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}<button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button></div>@endif
+        @if(session('error'))<div class="alert alert-danger alert-dismissible d-flex align-items-center"><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}<button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button></div>@endif
     </div>
     @endif
 
-    <!-- Page Content -->
     @yield('content')
 
     <!-- Footer -->
-    <footer class="footer py-5 mt-5">
+    <footer class="site-footer pt-5">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <h5 class="text-white fw-bold mb-3">{{ $siteSettings['site_name'] ?? 'School ERP' }}</h5>
-                    <p class="small">{{ $siteSettings['site_tagline'] ?? 'Complete School Management System' }}</p>
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        @if(!empty($siteSettings['logo']))
+                            <img src="{{ $siteSettings['logo'] }}" alt="{{ $sName }}" style="height:44px">
+                        @else
+                            <div class="logo-badge">{{ strtoupper(substr($sName,0,1)) }}</div>
+                        @endif
+                        <span class="text-white fw-bold" style="font-family:'Playfair Display',serif;font-size:1.15rem">{{ $sName }}</span>
+                    </div>
+                    <p class="small">{{ $siteSettings['site_tagline'] ?? 'Nurturing knowledge, character and confidence for a brighter future.' }}</p>
                 </div>
-                <div class="col-md-2">
-                    <h6 class="text-white fw-semibold mb-3">Quick Links</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="{{ route('home') }}" class="text-secondary text-decoration-none">Home</a></li>
-                        <li><a href="{{ route('admission.form') }}" class="text-secondary text-decoration-none">Admission</a></li>
-                        <li><a href="{{ route('blog') }}" class="text-secondary text-decoration-none">Blog</a></li>
-                        <li><a href="{{ route('contact') }}" class="text-secondary text-decoration-none">Contact</a></li>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-semibold mb-3">Explore</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="{{ route('home') }}">Home</a></li>
+                        <li><a href="{{ route('home') }}#about">About Us</a></li>
+                        <li><a href="{{ route('home') }}#academics">Academics</a></li>
+                        <li><a href="{{ route('blog') }}">News &amp; Events</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="text-white fw-semibold mb-3">Portals</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="{{ route('login') }}" class="text-secondary text-decoration-none">Student Portal</a></li>
-                        <li><a href="{{ route('login') }}" class="text-secondary text-decoration-none">Teacher Portal</a></li>
-                        <li><a href="{{ route('login') }}" class="text-secondary text-decoration-none">Parent Portal</a></li>
-                        <li><a href="{{ route('login') }}" class="text-secondary text-decoration-none">Admin Panel</a></li>
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-semibold mb-3">Admissions</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="{{ route('admission.form') }}">Apply Online</a></li>
+                        <li><a href="{{ route('admission.status') }}">Track Application</a></li>
+                        <li><a href="{{ route('contact') }}">Visit Us</a></li>
                     </ul>
                 </div>
-                <div class="col-md-3">
-                    <h6 class="text-white fw-semibold mb-3">Contact</h6>
-                    <ul class="list-unstyled small">
-                        @if(!empty($siteSettings['contact_email']))
-                        <li><i class="bi bi-envelope me-2"></i>{{ $siteSettings['contact_email'] }}</li>
-                        @endif
-                        @if(!empty($siteSettings['contact_phone']))
-                        <li><i class="bi bi-telephone me-2"></i>{{ $siteSettings['contact_phone'] }}</li>
-                        @endif
-                        @if(!empty($siteSettings['contact_address']))
-                        <li><i class="bi bi-geo-alt me-2"></i>{{ $siteSettings['contact_address'] }}</li>
-                        @endif
+                <div class="col-lg-3">
+                    <h6 class="text-white fw-semibold mb-3">Get in Touch</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        @if(!empty($siteSettings['contact_address']))<li><i class="bi bi-geo-alt me-2"></i>{{ $siteSettings['contact_address'] }}</li>@endif
+                        @if(!empty($siteSettings['contact_phone']))<li><i class="bi bi-telephone me-2"></i>{{ $siteSettings['contact_phone'] }}</li>@endif
+                        @if(!empty($siteSettings['contact_email']))<li><i class="bi bi-envelope me-2"></i>{{ $siteSettings['contact_email'] }}</li>@endif
                     </ul>
                 </div>
             </div>
-            <hr class="border-secondary mt-4">
-            <div class="text-center small">
-                {{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' ' . ($siteSettings['site_name'] ?? 'School ERP') . '. All Rights Reserved.' }}
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center border-top border-secondary py-3 small" style="border-color:rgba(255,255,255,.08)!important">
+                <span>{{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' ' . $sName . '. All Rights Reserved.' }}</span>
+                <a href="{{ route('login') }}" class="opacity-50" style="font-size:.78rem">Login</a>
             </div>
         </div>
     </footer>
 
-    <!-- Google Analytics -->
     @if(!empty($siteSettings['google_analytics']))
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $siteSettings['google_analytics'] }}"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ $siteSettings['google_analytics'] }}');
-    </script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ $siteSettings['google_analytics'] }}');</script>
     @endif
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const nav=document.getElementById('mainNav');
+        window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));
+    </script>
     @stack('scripts')
 </body>
 </html>

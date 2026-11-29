@@ -32,7 +32,6 @@ class AuthController extends Controller
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email',
             'password' => 'required|min:6',
-            'role'     => 'required|in:admin,student,teacher,parent',
         ]);
 
         if ($validator->fails()) {
@@ -45,12 +44,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
 
-            // Verify role matches
-            if ($user->role !== $request->role) {
-                Auth::logout();
-                return back()->withErrors(['email' => 'Invalid credentials for selected role.'])->withInput();
-            }
-
+            // Route users by their actual role; roles are never exposed on the public login form.
             if (!$user->is_active) {
                 Auth::logout();
                 return back()->withErrors(['email' => 'Your account is deactivated. Contact admin.'])->withInput();

@@ -4,6 +4,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Homework extends Model
 {
+    // "homework" is uncountable, so Laravel infers the singular table name.
+    // The migration creates the plural "homeworks" table, so set it explicitly.
+    protected $table = 'homeworks';
+
     protected $fillable = [
         'title', 'description', 'class_id', 'section_id', 'subject_id',
         'teacher_id', 'due_date', 'file_path', 'is_active'

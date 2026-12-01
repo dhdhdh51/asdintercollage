@@ -17,12 +17,10 @@
         <link rel="icon" type="image/x-icon" href="{{ $siteSettings['favicon'] }}">
     @endif
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <!-- Bootstrap 5 CSS (self-hosted for reliability) -->
+    <link href="{{ asset('assets/vendor/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Bootstrap Icons (self-hosted) -->
+    <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
 
     <style>
         :root {
@@ -364,12 +362,14 @@
 
         <!-- Footer -->
         <footer class="py-3 px-4 border-top" style="background:#fff;font-size:0.8rem;color:#64748b;">
-            {{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' School ERP. All Rights Reserved.' }}
+            {{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' ' . ($siteSettings['site_name'] ?? 'School ERP') . '. All Rights Reserved.' }}
         </footer>
     </div>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap 5 JS (self-hosted) -->
+    <script src="{{ asset('assets/vendor/bootstrap.bundle.min.js') }}"></script>
+    <!-- Chart.js (self-hosted) — loaded before page scripts so dashboard views can use it -->
+    <script src="{{ asset('assets/vendor/chart.umd.min.js') }}"></script>
 
     <script>
         function toggleSidebar() {

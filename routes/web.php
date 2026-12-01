@@ -77,24 +77,26 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/attendance', [Admin\AttendanceController::class, 'store'])->name('attendance.store');
     Route::get('/attendance/report', [Admin\AttendanceController::class, 'report'])->name('attendance.report');
 
-    // Fees
+    // Fees — literal segments (categories, transactions) MUST come before the
+    // parameterized /fees/{fee}, otherwise "categories"/"transactions" get
+    // captured as a {fee} id and 404 on model binding.
     Route::get('/fees', [Admin\FeeController::class, 'index'])->name('fees.index');
     Route::get('/fees/create', [Admin\FeeController::class, 'create'])->name('fees.create');
     Route::post('/fees', [Admin\FeeController::class, 'store'])->name('fees.store');
-    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
-    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
-    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
     Route::get('/fees/categories', [Admin\FeeController::class, 'categories'])->name('fees.categories');
     Route::post('/fees/categories', [Admin\FeeController::class, 'storeCategory'])->name('fees.categories.store');
     Route::get('/fees/transactions', [Admin\FeeController::class, 'transactions'])->name('fees.transactions');
+    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
+    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
+    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
 
     // Notifications
     Route::get('/notifications', [Admin\NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/create', [Admin\NotificationController::class, 'create'])->name('notifications.create');
     Route::post('/notifications', [Admin\NotificationController::class, 'store'])->name('notifications.store');
 
-    // Blog / Announcements
-    Route::resource('blog', Admin\BlogController::class);
+    // Blog / Announcements (no admin "show" — posts are viewed on the public site)
+    Route::resource('blog', Admin\BlogController::class)->except(['show']);
 
     // Settings
     Route::get('/settings', [Admin\SettingsController::class, 'index'])->name('settings.index');

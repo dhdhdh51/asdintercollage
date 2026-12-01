@@ -102,6 +102,26 @@
         footer.site-footer{background:var(--brand-ink);color:#9fb3cf}
         footer.site-footer a{color:#9fb3cf}
         footer.site-footer a:hover{color:#fff}
+
+        /* ---- Global premium theme applied to every inner page (forms, cards, buttons) ---- */
+        .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;border-radius:10px;font-weight:700}
+        .btn-primary:hover,.btn-primary:focus,.btn-primary:active{background:var(--brand-ink)!important;border-color:var(--brand-ink)!important;color:#fff}
+        .btn-outline-primary{color:var(--brand);border-color:var(--brand);border-radius:10px;font-weight:600}
+        .btn-outline-primary:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+        .btn-success{background:#0e7c66;border-color:#0e7c66;border-radius:10px;font-weight:700}
+        .btn-success:hover{background:#0a5f4e;border-color:#0a5f4e}
+        .text-primary{color:var(--brand)!important}
+        .card{border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(13,39,72,.06)}
+        .card.p-4{padding:1.75rem!important}
+        .section-title{font-family:'Playfair Display',serif;font-weight:800;color:var(--brand-ink)}
+        .form-label{font-weight:600;color:#33425c;font-size:.9rem;margin-bottom:.3rem}
+        .form-control,.form-select{border-radius:10px;border-color:#dfe7f1;padding:.62rem .9rem;font-size:.92rem}
+        .form-control:focus,.form-select:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,150,.12)}
+        .alert{border-radius:12px}
+        .input-group-text,.badge{border-radius:8px}
+        /* form section sub-headings: branded + spaced instead of cramped */
+        .card h6.border-bottom{color:var(--brand)!important;font-weight:700;margin-top:1.6rem;padding-bottom:.5rem!important;border-color:var(--line)!important}
+        .card .row > [class*="col"]:first-child h6.border-bottom{margin-top:.2rem}
     </style>
     @stack('styles')
 </head>
@@ -202,6 +222,8 @@
                         @if(!empty($siteSettings['contact_address']))<li><i class="bi bi-geo-alt me-2"></i>{{ $siteSettings['contact_address'] }}</li>@endif
                         @if(!empty($siteSettings['contact_phone']))<li><i class="bi bi-telephone me-2"></i>{{ $siteSettings['contact_phone'] }}</li>@endif
                         @if(!empty($siteSettings['contact_email']))<li><i class="bi bi-envelope me-2"></i>{{ $siteSettings['contact_email'] }}</li>@endif
+                        <li><i class="bi bi-clock me-2"></i>Mon – Sat, 8:00 AM – 2:00 PM</li>
+                        <li><a href="{{ route('admission.form') }}"><i class="bi bi-person-plus me-2"></i>Apply online</a></li>
                     </ul>
                 </div>
             </div>

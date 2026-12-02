@@ -305,8 +305,12 @@
 
                 <!-- User Dropdown -->
                 <div class="dropdown">
-                    <div class="user-avatar dropdown-toggle" data-bs-toggle="dropdown" style="list-style:none;">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                    <div class="user-avatar dropdown-toggle" data-bs-toggle="dropdown" style="list-style:none;overflow:hidden;">
+                        @if(!empty(auth()->user()->avatar))
+                            <img src="{{ auth()->user()->avatar }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                        @else
+                            {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                        @endif
                     </div>
                     <ul class="dropdown-menu dropdown-menu-end" style="min-width:200px;font-size:0.875rem;">
                         <li>
@@ -317,7 +321,7 @@
                             </div>
                         </li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>My Profile</a></li>
                         <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf

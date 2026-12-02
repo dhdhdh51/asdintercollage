@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Attendance, Fee, Homework, Notification};
+use App\Models\{Attendance, Exam, Fee, Homework, Notification};
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -44,9 +44,17 @@ class DashboardController extends Controller
               ->orWhere('user_id', $student->user_id);
         })->latest()->limit(5)->get();
 
+        // Upcoming exams for the student's class
+        $exams = Exam::where('class_id', $student->class_id)
+            ->where('is_active', true)
+            ->whereDate('exam_date', '>=', now()->toDateString())
+            ->with('subject')
+            ->orderBy('exam_date')
+            ->limit(6)->get();
+
         return view('student.dashboard', compact(
             'student', 'totalDays', 'presentDays', 'attendancePercent',
-            'totalFees', 'paidFees', 'pendingFees', 'homeworks', 'notifications'
+            'totalFees', 'paidFees', 'pendingFees', 'homeworks', 'notifications', 'exams'
         ));
     }
 

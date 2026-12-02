@@ -77,6 +77,22 @@
                                 <input type="file" name="favicon" class="form-control" accept=".ico,.png">
                                 <div class="form-text">ICO or PNG, 32x32px recommended</div>
                             </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Campus / Hero Photo</label>
+                                @if(!empty($settings['hero_image']))
+                                    <div class="mb-2"><img src="{{ $settings['hero_image'] }}" alt="Campus" style="height:60px;" class="border rounded p-1"></div>
+                                @endif
+                                <input type="file" name="hero_image" class="form-control" accept="image/*">
+                                <div class="form-text">Homepage banner background — wide photo (e.g. 1600×900), max 4MB</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">About Section Photo</label>
+                                @if(!empty($settings['about_image']))
+                                    <div class="mb-2"><img src="{{ $settings['about_image'] }}" alt="About" style="height:60px;" class="border rounded p-1"></div>
+                                @endif
+                                <input type="file" name="about_image" class="form-control" accept="image/*">
+                                <div class="form-text">Shown in the homepage "About" block, max 4MB</div>
+                            </div>
                         </div>
                         <div class="mt-4">
                             <button type="submit" class="btn btn-primary px-4">

@@ -17,12 +17,10 @@
         <link rel="icon" type="image/x-icon" href="{{ $siteSettings['favicon'] }}">
     @endif
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <!-- Bootstrap 5 CSS (self-hosted for reliability) -->
+    <link href="{{ asset('assets/vendor/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Bootstrap Icons (self-hosted) -->
+    <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
 
     <style>
         :root {
@@ -43,13 +41,16 @@
         /* Sidebar */
         .sidebar {
             width: var(--sidebar-width);
-            min-height: 100vh;
+            height: 100vh;          /* fixed height so the menu scrolls internally... */
+            height: 100dvh;         /* ...and tracks the visible area on mobile browsers */
             background: var(--sidebar-bg);
             position: fixed;
             top: 0; left: 0;
             z-index: 1000;
             transition: transform 0.3s ease;
             overflow-y: auto;
+            overscroll-behavior: contain;      /* don't chain scroll to the page/body */
+            -webkit-overflow-scrolling: touch;  /* momentum scrolling on iOS */
         }
         .sidebar-brand {
             padding: 1.5rem 1.25rem;
@@ -145,6 +146,8 @@
         .content-area {
             padding: 1.5rem;
             flex: 1;
+            min-width: 0;        /* let the flex child shrink instead of forcing page width */
+            overflow-x: hidden;  /* clip stray horizontal overflow; keeps the topbar sticky */
         }
 
         /* Cards */
@@ -302,8 +305,12 @@
 
                 <!-- User Dropdown -->
                 <div class="dropdown">
-                    <div class="user-avatar dropdown-toggle" data-bs-toggle="dropdown" style="list-style:none;">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                    <div class="user-avatar dropdown-toggle" data-bs-toggle="dropdown" style="list-style:none;overflow:hidden;">
+                        @if(!empty(auth()->user()->avatar))
+                            <img src="{{ auth()->user()->avatar }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                        @else
+                            {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                        @endif
                     </div>
                     <ul class="dropdown-menu dropdown-menu-end" style="min-width:200px;font-size:0.875rem;">
                         <li>
@@ -314,7 +321,7 @@
                             </div>
                         </li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>My Profile</a></li>
                         <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -364,12 +371,14 @@
 
         <!-- Footer -->
         <footer class="py-3 px-4 border-top" style="background:#fff;font-size:0.8rem;color:#64748b;">
-            {{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' School ERP. All Rights Reserved.' }}
+            {{ $siteSettings['footer_text'] ?? '© ' . date('Y') . ' ' . ($siteSettings['site_name'] ?? 'School ERP') . '. All Rights Reserved.' }}
         </footer>
     </div>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap 5 JS (self-hosted) -->
+    <script src="{{ asset('assets/vendor/bootstrap.bundle.min.js') }}"></script>
+    <!-- Chart.js (self-hosted) — loaded before page scripts so dashboard views can use it -->
+    <script src="{{ asset('assets/vendor/chart.umd.min.js') }}"></script>
 
     <script>
         function toggleSidebar() {

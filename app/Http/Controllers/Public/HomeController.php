@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\{BlogPost, Setting};
+use App\Models\{BlogPost, Exam, GalleryImage, SchoolClass, Setting, Syllabus};
 use Illuminate\Http\Response;
 
 class HomeController extends Controller
@@ -15,7 +15,9 @@ class HomeController extends Controller
     {
         $posts = BlogPost::where('status', 'published')
             ->latest('published_at')->limit(3)->get();
-        return view('public.home', compact('posts'));
+        $gallery = GalleryImage::where('is_active', true)
+            ->orderBy('sort_order')->latest()->limit(8)->get();
+        return view('public.home', compact('posts', 'gallery'));
     }
 
     /**
@@ -48,6 +50,28 @@ class HomeController extends Controller
     public function contact()
     {
         return view('public.contact');
+    }
+
+    /**
+     * Public photo gallery.
+     */
+    public function gallery()
+    {
+        $images = GalleryImage::where('is_active', true)
+            ->orderBy('sort_order')->latest()->get();
+        return view('public.gallery', compact('images'));
+    }
+
+    /**
+     * Public academics page: syllabus + examination schedule.
+     */
+    public function academics()
+    {
+        $classes = SchoolClass::where('is_active', true)->orderBy('numeric_value')->get();
+        $syllabi = Syllabus::where('is_active', true)->with('schoolClass')->get()->groupBy('class_id');
+        $exams   = Exam::where('is_active', true)->with(['schoolClass', 'subject'])
+            ->orderBy('exam_date')->get();
+        return view('public.academics', compact('classes', 'syllabi', 'exams'));
     }
 
     /**

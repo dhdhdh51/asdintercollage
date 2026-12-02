@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Student;
 use App\Http\Controllers\Teacher;
@@ -16,6 +17,8 @@ use App\Http\Controllers\Public as PublicCtrl;
 Route::get('/', [PublicCtrl\HomeController::class, 'index'])->name('home');
 Route::get('/about', fn() => view('public.about'))->name('about');
 Route::get('/contact', [PublicCtrl\HomeController::class, 'contact'])->name('contact');
+Route::get('/gallery', [PublicCtrl\HomeController::class, 'gallery'])->name('gallery');
+Route::get('/academics', [PublicCtrl\HomeController::class, 'academics'])->name('academics');
 Route::get('/blog', [PublicCtrl\HomeController::class, 'blog'])->name('blog');
 Route::get('/blog/{post:slug}', [PublicCtrl\HomeController::class, 'blogPost'])->name('blog.show');
 Route::get('/sitemap.xml', [PublicCtrl\HomeController::class, 'sitemap'])->name('sitemap');
@@ -44,6 +47,17 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+/*
+|--------------------------------------------------------------------------
+| Profile (self-service, any authenticated role)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -77,24 +91,38 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/attendance', [Admin\AttendanceController::class, 'store'])->name('attendance.store');
     Route::get('/attendance/report', [Admin\AttendanceController::class, 'report'])->name('attendance.report');
 
-    // Fees
+    // Fees — literal segments (categories, transactions) MUST come before the
+    // parameterized /fees/{fee}, otherwise "categories"/"transactions" get
+    // captured as a {fee} id and 404 on model binding.
     Route::get('/fees', [Admin\FeeController::class, 'index'])->name('fees.index');
     Route::get('/fees/create', [Admin\FeeController::class, 'create'])->name('fees.create');
     Route::post('/fees', [Admin\FeeController::class, 'store'])->name('fees.store');
-    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
-    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
-    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
     Route::get('/fees/categories', [Admin\FeeController::class, 'categories'])->name('fees.categories');
     Route::post('/fees/categories', [Admin\FeeController::class, 'storeCategory'])->name('fees.categories.store');
     Route::get('/fees/transactions', [Admin\FeeController::class, 'transactions'])->name('fees.transactions');
+    Route::get('/fees/{fee}', [Admin\FeeController::class, 'show'])->name('fees.show');
+    Route::post('/fees/{fee}/collect-cash', [Admin\FeeController::class, 'collectCash'])->name('fees.collect-cash');
+    Route::get('/fees/{fee}/invoice', [Admin\FeeController::class, 'invoice'])->name('fees.invoice');
 
     // Notifications
     Route::get('/notifications', [Admin\NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/create', [Admin\NotificationController::class, 'create'])->name('notifications.create');
     Route::post('/notifications', [Admin\NotificationController::class, 'store'])->name('notifications.store');
 
-    // Blog / Announcements
-    Route::resource('blog', Admin\BlogController::class);
+    // Blog / Announcements (no admin "show" — posts are viewed on the public site)
+    Route::resource('blog', Admin\BlogController::class)->except(['show']);
+
+    // Photo Gallery
+    Route::get('/gallery', [Admin\GalleryController::class, 'index'])->name('gallery.index');
+    Route::post('/gallery', [Admin\GalleryController::class, 'store'])->name('gallery.store');
+    Route::delete('/gallery/{gallery}', [Admin\GalleryController::class, 'destroy'])->name('gallery.destroy');
+
+    // Academics (syllabus + exam dates)
+    Route::get('/academics', [Admin\AcademicsController::class, 'index'])->name('academics.index');
+    Route::post('/academics/syllabus', [Admin\AcademicsController::class, 'storeSyllabus'])->name('academics.syllabus.store');
+    Route::delete('/academics/syllabus/{syllabus}', [Admin\AcademicsController::class, 'destroySyllabus'])->name('academics.syllabus.destroy');
+    Route::post('/academics/exam', [Admin\AcademicsController::class, 'storeExam'])->name('academics.exam.store');
+    Route::delete('/academics/exam/{exam}', [Admin\AcademicsController::class, 'destroyExam'])->name('academics.exam.destroy');
 
     // Settings
     Route::get('/settings', [Admin\SettingsController::class, 'index'])->name('settings.index');

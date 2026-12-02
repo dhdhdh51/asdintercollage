@@ -19,7 +19,17 @@
             </div>
         </div>
         @empty
-        <div class="col-12 text-center text-muted py-5">No blog posts yet.</div>
+        <div class="col-12">
+            <div class="text-center py-5 my-4">
+                <div class="d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:72px;height:72px;border-radius:50%;background:rgba(13,39,72,.06);">
+                    <i class="bi bi-journal-text" style="font-size:2rem;color:var(--brand-ink,#0d2748);"></i>
+                </div>
+                <h5 class="fw-bold mb-2" style="color:var(--brand-ink,#0d2748);">No posts published yet</h5>
+                <p class="text-muted mb-4">Our latest news, announcements and events will appear here soon.</p>
+                <a href="{{ route('home') }}" class="btn btn-primary">Back to Home</a>
+            </div>
+        </div>
         @endforelse
     </div>
     <div class="mt-4">{{ $posts->links() }}</div>

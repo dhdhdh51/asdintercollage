@@ -5,7 +5,7 @@
     <a href="{{ route('student.dashboard') }}" class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
         <i class="bi bi-speedometer2"></i> Dashboard
     </a>
-    <a href="{{ route('student.profile') }}" class="nav-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
+    <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}">
         <i class="bi bi-person"></i> My Profile
     </a>
     <a href="{{ route('student.attendance') }}" class="nav-link {{ request()->routeIs('student.attendance') ? 'active' : '' }}">
@@ -109,6 +109,33 @@
                 @empty
                 <div class="p-3 text-center text-muted small">No announcements</div>
                 @endforelse
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-12">
+        <div class="table-card">
+            <div class="table-card-header">
+                <h6 class="table-card-title"><i class="bi bi-calendar-event me-2"></i>Upcoming Exams</h6>
+                <a href="{{ route('academics') }}" class="btn btn-sm btn-outline-primary">Full Datesheet</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>Date</th><th>Exam</th><th>Subject</th></tr></thead>
+                    <tbody>
+                    @forelse($exams as $e)
+                    <tr>
+                        <td class="text-nowrap fw-semibold">{{ $e->exam_date->format('d M Y') }}@if($e->start_time)<div class="small text-muted fw-normal">{{ $e->start_time }}</div>@endif</td>
+                        <td>{{ $e->name }}</td>
+                        <td>{{ $e->subject->name ?? '—' }}</td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="3" class="text-center text-muted py-3">No upcoming exams scheduled</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

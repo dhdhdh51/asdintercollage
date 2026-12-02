@@ -239,4 +239,26 @@
     </div>
 </section>
 @endif
+
+@if($gallery->count() > 0)
+<section class="section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div><span class="eyebrow">Our Campus</span><h2 class="fw-900 mt-2 mb-0" style="color:var(--brand-ink)">Photo Gallery</h2></div>
+            <a href="{{ route('gallery') }}" class="btn btn-outline-secondary">View All</a>
+        </div>
+        <div class="row g-3">
+            @foreach($gallery as $img)
+            <div class="col-6 col-md-3">
+                <a href="{{ route('gallery') }}" class="d-block">
+                    <div class="card-elev overflow-hidden">
+                        <img src="{{ $img->image }}" loading="lazy" style="height:160px;object-fit:cover;width:100%" alt="{{ $img->title }}">
+                    </div>
+                </a>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 @endsection

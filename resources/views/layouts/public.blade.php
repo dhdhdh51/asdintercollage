@@ -180,7 +180,8 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#academics">Academics</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('academics') ? 'active' : '' }}" href="{{ route('academics') }}">Academics</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog*') ? 'active' : '' }}" href="{{ route('blog') }}">News</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('admission.status') ? 'active' : '' }}" href="{{ route('admission.status') }}">Track Status</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a></li>
@@ -220,7 +221,8 @@
                     <ul class="list-unstyled small d-grid gap-2">
                         <li><a href="{{ route('home') }}">Home</a></li>
                         <li><a href="{{ route('home') }}#about">About Us</a></li>
-                        <li><a href="{{ route('home') }}#academics">Academics</a></li>
+                        <li><a href="{{ route('academics') }}">Academics</a></li>
+                        <li><a href="{{ route('gallery') }}">Gallery</a></li>
                         <li><a href="{{ route('blog') }}">News &amp; Events</a></li>
                     </ul>
                 </div>

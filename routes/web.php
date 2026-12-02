@@ -17,6 +17,8 @@ use App\Http\Controllers\Public as PublicCtrl;
 Route::get('/', [PublicCtrl\HomeController::class, 'index'])->name('home');
 Route::get('/about', fn() => view('public.about'))->name('about');
 Route::get('/contact', [PublicCtrl\HomeController::class, 'contact'])->name('contact');
+Route::get('/gallery', [PublicCtrl\HomeController::class, 'gallery'])->name('gallery');
+Route::get('/academics', [PublicCtrl\HomeController::class, 'academics'])->name('academics');
 Route::get('/blog', [PublicCtrl\HomeController::class, 'blog'])->name('blog');
 Route::get('/blog/{post:slug}', [PublicCtrl\HomeController::class, 'blogPost'])->name('blog.show');
 Route::get('/sitemap.xml', [PublicCtrl\HomeController::class, 'sitemap'])->name('sitemap');
@@ -109,6 +111,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     // Blog / Announcements (no admin "show" — posts are viewed on the public site)
     Route::resource('blog', Admin\BlogController::class)->except(['show']);
+
+    // Photo Gallery
+    Route::get('/gallery', [Admin\GalleryController::class, 'index'])->name('gallery.index');
+    Route::post('/gallery', [Admin\GalleryController::class, 'store'])->name('gallery.store');
+    Route::delete('/gallery/{gallery}', [Admin\GalleryController::class, 'destroy'])->name('gallery.destroy');
+
+    // Academics (syllabus + exam dates)
+    Route::get('/academics', [Admin\AcademicsController::class, 'index'])->name('academics.index');
+    Route::post('/academics/syllabus', [Admin\AcademicsController::class, 'storeSyllabus'])->name('academics.syllabus.store');
+    Route::delete('/academics/syllabus/{syllabus}', [Admin\AcademicsController::class, 'destroySyllabus'])->name('academics.syllabus.destroy');
+    Route::post('/academics/exam', [Admin\AcademicsController::class, 'storeExam'])->name('academics.exam.store');
+    Route::delete('/academics/exam/{exam}', [Admin\AcademicsController::class, 'destroyExam'])->name('academics.exam.destroy');
 
     // Settings
     Route::get('/settings', [Admin\SettingsController::class, 'index'])->name('settings.index');

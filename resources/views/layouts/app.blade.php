@@ -41,13 +41,16 @@
         /* Sidebar */
         .sidebar {
             width: var(--sidebar-width);
-            min-height: 100vh;
+            height: 100vh;          /* fixed height so the menu scrolls internally... */
+            height: 100dvh;         /* ...and tracks the visible area on mobile browsers */
             background: var(--sidebar-bg);
             position: fixed;
             top: 0; left: 0;
             z-index: 1000;
             transition: transform 0.3s ease;
             overflow-y: auto;
+            overscroll-behavior: contain;      /* don't chain scroll to the page/body */
+            -webkit-overflow-scrolling: touch;  /* momentum scrolling on iOS */
         }
         .sidebar-brand {
             padding: 1.5rem 1.25rem;
@@ -143,6 +146,8 @@
         .content-area {
             padding: 1.5rem;
             flex: 1;
+            min-width: 0;        /* let the flex child shrink instead of forcing page width */
+            overflow-x: hidden;  /* clip stray horizontal overflow; keeps the topbar sticky */
         }
 
         /* Cards */
